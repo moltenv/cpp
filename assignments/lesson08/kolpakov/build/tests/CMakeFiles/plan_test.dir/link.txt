@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/plan_test.dir/link.d CMakeFiles/plan_test.dir/plan_test.cpp.o -o plan_test  ../libsafesql_core.a /usr/lib/libcurl.so /usr/lib/libcurl.so /usr/lib/libsqlite3.so

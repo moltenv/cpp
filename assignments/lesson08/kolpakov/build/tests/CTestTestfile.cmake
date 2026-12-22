@@ -1,0 +1,18 @@
+# CMake generated Testfile for 
+# Source directory: /home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests
+# Build directory: /home/molten/agent_web/cpp/assignments/lesson08/kolpakov/build/tests
+# 
+# This file includes the relevant testing commands required for 
+# testing this directory and lists subdirectories to be tested as well.
+add_test("config_test" "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/build/tests/config_test")
+set_tests_properties("config_test" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/build/tests/config_test" _BACKTRACE_TRIPLES "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;11;add_test;/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;14;add_safesql_test;/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;0;")
+add_test("plan_test" "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/build/tests/plan_test")
+set_tests_properties("plan_test" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/build/tests/plan_test" _BACKTRACE_TRIPLES "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;11;add_test;/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;15;add_safesql_test;/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;0;")
+add_test("sql_builder_test" "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/build/tests/sql_builder_test")
+set_tests_properties("sql_builder_test" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/build/tests/sql_builder_test" _BACKTRACE_TRIPLES "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;11;add_test;/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;16;add_safesql_test;/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;0;")
+add_test("executor_test" "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/build/tests/executor_test")
+set_tests_properties("executor_test" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/build/tests/executor_test" _BACKTRACE_TRIPLES "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;11;add_test;/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;17;add_safesql_test;/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;0;")
+add_test("history_csv_test" "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/build/tests/history_csv_test")
+set_tests_properties("history_csv_test" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/build/tests/history_csv_test" _BACKTRACE_TRIPLES "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;11;add_test;/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;18;add_safesql_test;/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;0;")
+add_test("model_client_test" "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/build/tests/model_client_test")
+set_tests_properties("model_client_test" PROPERTIES  _CMAKE_TEST_BUILD_DEPENDS "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/build/tests/model_client_test" _BACKTRACE_TRIPLES "/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;11;add_test;/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;19;add_safesql_test;/home/molten/agent_web/cpp/assignments/lesson08/kolpakov/tests/CMakeLists.txt;0;")
