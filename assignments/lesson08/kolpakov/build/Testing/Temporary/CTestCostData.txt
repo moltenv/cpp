@@ -1,7 +1,0 @@
-config_test 11 0.000388342
-plan_test 11 0.000375993
-sql_builder_test 11 0.00032716
-executor_test 12 0.000771793
-history_csv_test 11 0.000355123
-model_client_test 10 0.000360435
----
