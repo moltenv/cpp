@@ -1,0 +1,4775 @@
+{
+  "schema_version": 1,
+  "suite": "safesql control cases",
+  "summary": {
+    "total_cases": 40,
+    "passed": 36,
+    "failed": 4,
+    "pass_rate_percent": 90.0,
+    "failed_case_ids": [
+      "llm_13_books_before_1900",
+      "llm_24_books_never_loaned",
+      "llm_25_books_per_author",
+      "llm_26_march_readers_unique"
+    ],
+    "by_category": {
+      "normal": {
+        "total": 18,
+        "passed": 18,
+        "failed": 0
+      },
+      "boundary": {
+        "total": 7,
+        "passed": 6,
+        "failed": 1
+      },
+      "reject": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0
+      },
+      "limitation": {
+        "total": 3,
+        "passed": 0,
+        "failed": 3
+      },
+      "security": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0
+      },
+      "error": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0
+      }
+    },
+    "by_group": {
+      "llm_ask": {
+        "total": 26,
+        "passed": 22,
+        "pass_rate_percent": 84.62
+      },
+      "llm_plan_command": {
+        "total": 1,
+        "passed": 1,
+        "pass_rate_percent": 100.0
+      },
+      "deterministic_run_plan_and_history": {
+        "total": 10,
+        "passed": 10,
+        "pass_rate_percent": 100.0
+      },
+      "error_handling": {
+        "total": 3,
+        "passed": 3,
+        "pass_rate_percent": 100.0
+      }
+    },
+    "timing_ms": {
+      "app_elapsed_all": {
+        "count": 39,
+        "min_ms": 0.04,
+        "median_ms": 4215.73,
+        "mean_ms": 3476.49,
+        "max_ms": 8039.22
+      },
+      "model_elapsed": {
+        "count": 27,
+        "min_ms": 2780.47,
+        "median_ms": 4743.44,
+        "mean_ms": 5019.52,
+        "max_ms": 8037.42
+      },
+      "generation_only": {
+        "count": 27,
+        "min_ms": 2775.91,
+        "median_ms": 4738.72,
+        "mean_ms": 5014.76,
+        "max_ms": 8032.44
+      },
+      "wall_time_per_case": {
+        "count": 40,
+        "min_ms": 3.69,
+        "median_ms": 4159.37,
+        "mean_ms": 3394.29,
+        "max_ms": 8044.45
+      }
+    },
+    "suite_wall_time_seconds": 135.795,
+    "model_label": "Qwen2.5-3B-Instruct Q4_K_M",
+    "measured_at_utc": "2026-12-22T16:59:58Z",
+    "cases_description": "Контрольные примеры safesql: обычные вопросы, границы, штатные отказы, проверка плана и ошибки. Для LLM-кейсов эталон считается независимым SQL по той же демонстрационной БД."
+  },
+  "results": [
+    {
+      "id": "llm_01_count_books",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Общее число книг",
+      "input": {
+        "kind": "ask",
+        "question": "Сколько всего книг в базе?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM books",
+        "ordered": false
+      },
+      "reference_rows": [
+        [
+          15
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 3344.951,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает общее число книг.",
+        "sql": "SELECT COUNT(*) AS \"books_count\" FROM \"books\" LIMIT ?",
+        "columns": [
+          "books_count"
+        ],
+        "rows": [
+          [
+            "15"
+          ]
+        ],
+        "row_count": 1,
+        "plan": {
+          "explanation": "Считает общее число книг.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "count",
+              "alias": "books_count",
+              "field": "*"
+            }
+          ],
+          "tables": [
+            "books"
+          ],
+          "where": []
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 3340.826266,
+        "model_elapsed_ms": 3339.286661,
+        "generation_ms": 3334.372765,
+        "token_count_ms": 4.913896,
+        "query_elapsed_ms": 0.078642,
+        "input_tokens": 1973,
+        "prompt_tokens": 1973,
+        "completion_tokens": 55,
+        "total_tokens": 2028,
+        "reference_row_count": 1
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 1 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=1, len(rows)=1"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=1 эталон=1"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "COUNT(*)"
+      ]
+    },
+    {
+      "id": "llm_02_active_loans",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Количество активных выдач",
+      "input": {
+        "kind": "ask",
+        "question": "Сколько активных выдач?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM loans WHERE status = 'active'",
+        "ordered": false
+      },
+      "reference_rows": [
+        [
+          9
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 4358.967,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает общее число активных выдач.",
+        "sql": "SELECT COUNT(*) AS \"active_count\" FROM \"loans\" WHERE \"loans\".\"status\" = ? LIMIT ?",
+        "columns": [
+          "active_count"
+        ],
+        "rows": [
+          [
+            "9"
+          ]
+        ],
+        "row_count": 1,
+        "plan": {
+          "explanation": "Считает общее число активных выдач.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "count",
+              "alias": "active_count",
+              "field": "*"
+            }
+          ],
+          "tables": [
+            "loans"
+          ],
+          "where": [
+            {
+              "field": "loans.status",
+              "op": "eq",
+              "value": "active"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 4353.976326,
+        "model_elapsed_ms": 4352.298503,
+        "generation_ms": 4347.245551,
+        "token_count_ms": 5.052952,
+        "query_elapsed_ms": 0.102878,
+        "input_tokens": 1973,
+        "prompt_tokens": 1973,
+        "completion_tokens": 74,
+        "total_tokens": 2047,
+        "reference_row_count": 1
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 1 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=1, len(rows)=1"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=1 эталон=1"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "COUNT(*)"
+      ]
+    },
+    {
+      "id": "llm_03_march_top",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Самые выдаваемые книги за март 2026",
+      "input": {
+        "kind": "ask",
+        "question": "Какие книги чаще всего брали за март 2026?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT b.title, COUNT(*) FROM books b JOIN loans l ON l.book_id = b.id WHERE l.loan_date BETWEEN '2026-03-01' AND '2026-03-31' GROUP BY b.title ORDER BY COUNT(*) DESC, b.title ASC LIMIT 10",
+        "ordered": true
+      },
+      "reference_rows": [
+        [
+          "Мастер и Маргарита",
+          4
+        ],
+        [
+          "Война и мир",
+          2
+        ],
+        [
+          "Гарри Поттер и философский камень",
+          2
+        ],
+        [
+          "1984",
+          1
+        ],
+        [
+          "Дюна",
+          1
+        ],
+        [
+          "Солярис",
+          1
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 8044.451,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает выдачи книг за март 2026 года.",
+        "sql": "SELECT \"books\".\"title\" AS \"title\", COUNT(*) AS \"loans_count\" FROM \"books\" JOIN \"loans\" ON \"loans\".\"book_id\" = \"books\".\"id\" WHERE \"loans\".\"loan_date\" BETWEEN ? AND ? GROUP BY \"books\".\"title\" ORDER BY \"loans_count\" DESC, \"title\" ASC LIMIT ?",
+        "columns": [
+          "title",
+          "loans_count"
+        ],
+        "rows": [
+          [
+            "Мастер и Маргарита",
+            "4"
+          ],
+          [
+            "Война и мир",
+            "2"
+          ],
+          [
+            "Гарри Поттер и философский камень",
+            "2"
+          ],
+          [
+            "1984",
+            "1"
+          ],
+          [
+            "Дюна",
+            "1"
+          ],
+          [
+            "Солярис",
+            "1"
+          ]
+        ],
+        "row_count": 6,
+        "plan": {
+          "explanation": "Считает выдачи книг за март 2026 года.",
+          "group_by": [
+            "books.title"
+          ],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [
+            {
+              "direction": "desc",
+              "field": "loans_count"
+            },
+            {
+              "direction": "asc",
+              "field": "title"
+            }
+          ],
+          "reason": "",
+          "select": [
+            {
+              "agg": "none",
+              "alias": "title",
+              "field": "books.title"
+            },
+            {
+              "agg": "count",
+              "alias": "loans_count",
+              "field": "*"
+            }
+          ],
+          "tables": [
+            "loans",
+            "books"
+          ],
+          "where": [
+            {
+              "field": "loans.loan_date",
+              "op": "between",
+              "value": "2026-03-01..2026-03-31"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 8039.217608,
+        "model_elapsed_ms": 8037.418819,
+        "generation_ms": 8032.44451,
+        "token_count_ms": 4.974309,
+        "query_elapsed_ms": 0.190879,
+        "input_tokens": 1981,
+        "prompt_tokens": 1981,
+        "completion_tokens": 136,
+        "total_tokens": 2117,
+        "reference_row_count": 6
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 6 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=6, len(rows)=6"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (ordered), строк: факт=6 эталон=6"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "title",
+        "COUNT(*)"
+      ]
+    },
+    {
+      "id": "llm_04_overdue_loans",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Количество просроченных выдач",
+      "input": {
+        "kind": "ask",
+        "question": "Сколько просроченных выдач?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM loans WHERE status = 'overdue'",
+        "ordered": false
+      },
+      "reference_rows": [
+        [
+          3
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 4526.171,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает количество просроченных выдач.",
+        "sql": "SELECT COUNT(*) AS \"overdue_count\" FROM \"loans\" WHERE \"loans\".\"status\" = ? LIMIT ?",
+        "columns": [
+          "overdue_count"
+        ],
+        "rows": [
+          [
+            "3"
+          ]
+        ],
+        "row_count": 1,
+        "plan": {
+          "explanation": "Считает количество просроченных выдач.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "count",
+              "alias": "overdue_count",
+              "field": "*"
+            }
+          ],
+          "tables": [
+            "loans"
+          ],
+          "where": [
+            {
+              "field": "loans.status",
+              "op": "eq",
+              "value": "overdue"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 4520.804173,
+        "model_elapsed_ms": 4519.1121729999995,
+        "generation_ms": 4514.400121,
+        "token_count_ms": 4.712052,
+        "query_elapsed_ms": 0.095823,
+        "input_tokens": 1975,
+        "prompt_tokens": 1975,
+        "completion_tokens": 76,
+        "total_tokens": 2051,
+        "reference_row_count": 1
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 1 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=1, len(rows)=1"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=1 эталон=1"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "COUNT(*)"
+      ]
+    },
+    {
+      "id": "llm_05_avg_pages_by_genre",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Среднее число страниц по жанрам",
+      "input": {
+        "kind": "ask",
+        "question": "Средняя длина книги в страницах по жанрам"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT genre, AVG(pages) FROM books GROUP BY genre",
+        "ordered": false
+      },
+      "reference_rows": [
+        [
+          "антиутопия",
+          220.0
+        ],
+        [
+          "классика",
+          762.25
+        ],
+        [
+          "фантастика",
+          287.3333333333333
+        ],
+        [
+          "фэнтези",
+          377.3333333333333
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 4961.001,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает среднее число страниц по жанрам.",
+        "sql": "SELECT \"books\".\"genre\" AS \"genre\", AVG(\"books\".\"pages\") AS \"avg_pages\" FROM \"books\" GROUP BY \"books\".\"genre\" ORDER BY \"genre\" ASC LIMIT ?",
+        "columns": [
+          "genre",
+          "avg_pages"
+        ],
+        "rows": [
+          [
+            "антиутопия",
+            "220.0"
+          ],
+          [
+            "классика",
+            "762.25"
+          ],
+          [
+            "фантастика",
+            "287.33333333333331"
+          ],
+          [
+            "фэнтези",
+            "377.33333333333331"
+          ]
+        ],
+        "row_count": 4,
+        "plan": {
+          "explanation": "Считает среднее число страниц по жанрам.",
+          "group_by": [
+            "books.genre"
+          ],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [
+            {
+              "direction": "asc",
+              "field": "genre"
+            }
+          ],
+          "reason": "",
+          "select": [
+            {
+              "agg": "none",
+              "alias": "genre",
+              "field": "books.genre"
+            },
+            {
+              "agg": "avg",
+              "alias": "avg_pages",
+              "field": "books.pages"
+            }
+          ],
+          "tables": [
+            "books"
+          ],
+          "where": []
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 4956.075023,
+        "model_elapsed_ms": 4954.378344,
+        "generation_ms": 4949.571516,
+        "token_count_ms": 4.806828,
+        "query_elapsed_ms": 0.099246,
+        "input_tokens": 1977,
+        "prompt_tokens": 1977,
+        "completion_tokens": 83,
+        "total_tokens": 2060,
+        "reference_row_count": 4
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 4 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=4, len(rows)=4"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=4 эталон=4"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "genre",
+        "AVG(pages)"
+      ]
+    },
+    {
+      "id": "llm_06_top3_authors",
+      "category": "boundary",
+      "kind": "ask",
+      "title": "Топ-3 автора по числу книг (limit=3)",
+      "input": {
+        "kind": "ask",
+        "question": "Топ-3 автора по количеству книг в базе"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT a.name, COUNT(*) FROM books b JOIN authors a ON a.id = b.author_id GROUP BY a.name ORDER BY COUNT(*) DESC, a.name ASC LIMIT 3",
+        "ordered": true
+      },
+      "reference_rows": [
+        [
+          "Джоан Роулинг",
+          3
+        ],
+        [
+          "Аркадий и Борис Стругацкие",
+          2
+        ],
+        [
+          "Джордж Оруэлл",
+          2
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 5936.587,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает количество книг для каждого автора и выводит топ-3 автора.",
+        "sql": "SELECT \"authors\".\"name\" AS \"author\", COUNT(*) AS \"books_count\" FROM \"authors\" JOIN \"books\" ON \"books\".\"author_id\" = \"authors\".\"id\" GROUP BY \"authors\".\"name\" ORDER BY \"books_count\" DESC, \"author\" ASC LIMIT ?",
+        "columns": [
+          "author",
+          "books_count"
+        ],
+        "rows": [
+          [
+            "Джоан Роулинг",
+            "3"
+          ],
+          [
+            "Аркадий и Борис Стругацкие",
+            "2"
+          ],
+          [
+            "Джордж Оруэлл",
+            "2"
+          ]
+        ],
+        "row_count": 3,
+        "plan": {
+          "explanation": "Считает количество книг для каждого автора и выводит топ-3 автора.",
+          "group_by": [
+            "authors.name"
+          ],
+          "intent": "query",
+          "limit": 3,
+          "order_by": [
+            {
+              "direction": "desc",
+              "field": "books_count"
+            },
+            {
+              "direction": "asc",
+              "field": "author"
+            }
+          ],
+          "reason": "",
+          "select": [
+            {
+              "agg": "none",
+              "alias": "author",
+              "field": "authors.name"
+            },
+            {
+              "agg": "count",
+              "alias": "books_count",
+              "field": "*"
+            }
+          ],
+          "tables": [
+            "books",
+            "authors"
+          ],
+          "where": []
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 5931.640992,
+        "model_elapsed_ms": 5929.718371999999,
+        "generation_ms": 5924.891779,
+        "token_count_ms": 4.826593,
+        "query_elapsed_ms": 0.147926,
+        "input_tokens": 1979,
+        "prompt_tokens": 1979,
+        "completion_tokens": 99,
+        "total_tokens": 2078,
+        "reference_row_count": 3
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 3 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=3, len(rows)=3"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (ordered), строк: факт=3 эталон=3"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "name",
+        "COUNT(*)"
+      ]
+    },
+    {
+      "id": "llm_07_tolstoy_books",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Число книг Льва Толстого (JOIN двух таблиц)",
+      "input": {
+        "kind": "ask",
+        "question": "Сколько книг написал Лев Толстой?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM books b JOIN authors a ON a.id = b.author_id WHERE a.name = 'Лев Толстой'",
+        "ordered": false
+      },
+      "reference_rows": [
+        [
+          2
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 4751.02,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает количество книг автора Лев Толстой.",
+        "sql": "SELECT COUNT(*) AS \"books_count\" FROM \"authors\" JOIN \"books\" ON \"books\".\"author_id\" = \"authors\".\"id\" WHERE \"authors\".\"name\" = ? LIMIT ?",
+        "columns": [
+          "books_count"
+        ],
+        "rows": [
+          [
+            "2"
+          ]
+        ],
+        "row_count": 1,
+        "plan": {
+          "explanation": "Считает количество книг автора Лев Толстой.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "count",
+              "alias": "books_count",
+              "field": "*"
+            }
+          ],
+          "tables": [
+            "books",
+            "authors"
+          ],
+          "where": [
+            {
+              "field": "authors.name",
+              "op": "eq",
+              "value": "Лев Толстой"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 4745.983336,
+        "model_elapsed_ms": 4744.226661,
+        "generation_ms": 4739.405376,
+        "token_count_ms": 4.821285,
+        "query_elapsed_ms": 0.116077,
+        "input_tokens": 1977,
+        "prompt_tokens": 1977,
+        "completion_tokens": 79,
+        "total_tokens": 2056,
+        "reference_row_count": 1
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 1 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=1, len(rows)=1"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=1 эталон=1"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "COUNT(*)"
+      ]
+    },
+    {
+      "id": "llm_08_master_borrowers",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Кто брал «Мастер и Маргарита» (JOIN трёх таблиц)",
+      "input": {
+        "kind": "ask",
+        "question": "Кто брал книгу «Мастер и Маргарита»?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT DISTINCT m.full_name FROM loans l JOIN books b ON b.id = l.book_id JOIN members m ON m.id = l.member_id WHERE b.title = 'Мастер и Маргарита' ORDER BY m.full_name ASC",
+        "ordered": true
+      },
+      "reference_rows": [
+        [
+          "Волкова Ольга"
+        ],
+        [
+          "Иванов Иван"
+        ],
+        [
+          "Кузнецова Мария"
+        ],
+        [
+          "Петрова Анна"
+        ],
+        [
+          "Сидоров Пётр"
+        ],
+        [
+          "Смирнов Алексей"
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 6523.858,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Находит читателей, которые брали книгу «Мастер и Маргарита».",
+        "sql": "SELECT \"members\".\"full_name\" AS \"borrower\" FROM \"books\" JOIN \"loans\" ON \"loans\".\"book_id\" = \"books\".\"id\" JOIN \"members\" ON \"loans\".\"member_id\" = \"members\".\"id\" WHERE \"books\".\"title\" = ? ORDER BY \"borrower\" ASC LIMIT ?",
+        "columns": [
+          "borrower"
+        ],
+        "rows": [
+          [
+            "Волкова Ольга"
+          ],
+          [
+            "Иванов Иван"
+          ],
+          [
+            "Кузнецова Мария"
+          ],
+          [
+            "Петрова Анна"
+          ],
+          [
+            "Сидоров Пётр"
+          ],
+          [
+            "Смирнов Алексей"
+          ]
+        ],
+        "row_count": 6,
+        "plan": {
+          "explanation": "Находит читателей, которые брали книгу «Мастер и Маргарита».",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [
+            {
+              "direction": "asc",
+              "field": "borrower"
+            }
+          ],
+          "reason": "",
+          "select": [
+            {
+              "agg": "none",
+              "alias": "borrower",
+              "field": "members.full_name"
+            }
+          ],
+          "tables": [
+            "loans",
+            "books",
+            "members"
+          ],
+          "where": [
+            {
+              "field": "books.title",
+              "op": "eq",
+              "value": "Мастер и Маргарита"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 6518.969783,
+        "model_elapsed_ms": 6517.26584,
+        "generation_ms": 6512.534092,
+        "token_count_ms": 4.731748,
+        "query_elapsed_ms": 0.134936,
+        "input_tokens": 1982,
+        "prompt_tokens": 1982,
+        "completion_tokens": 108,
+        "total_tokens": 2090,
+        "reference_row_count": 6
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 6 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=6, len(rows)=6"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (ordered), строк: факт=6 эталон=6"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "full_name"
+      ]
+    },
+    {
+      "id": "llm_09_fantasy_after_1960",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Фантастика после 1960 года",
+      "input": {
+        "kind": "ask",
+        "question": "Какие книги жанра фантастика вышли после 1960 года?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT title, year FROM books WHERE genre = 'фантастика' AND year > 1960 ORDER BY year ASC, title ASC LIMIT 10",
+        "ordered": true
+      },
+      "reference_rows": [
+        [
+          "Солярис",
+          1961
+        ],
+        [
+          "Трудно быть богом",
+          1964
+        ],
+        [
+          "Дюна",
+          1965
+        ],
+        [
+          "Понедельник начинается в субботу",
+          1965
+        ],
+        [
+          "Мастер и Маргарита",
+          1967
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 8015.226,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает выдачи книг жанра фантастика, изданных после 1960 года.",
+        "sql": "SELECT \"books\".\"title\" AS \"title\", \"books\".\"year\" AS \"year\" FROM \"books\" WHERE \"books\".\"genre\" = ? AND \"books\".\"year\" > ? ORDER BY \"year\" ASC, \"title\" ASC LIMIT ?",
+        "columns": [
+          "title",
+          "year"
+        ],
+        "rows": [
+          [
+            "Солярис",
+            "1961"
+          ],
+          [
+            "Трудно быть богом",
+            "1964"
+          ],
+          [
+            "Дюна",
+            "1965"
+          ],
+          [
+            "Понедельник начинается в субботу",
+            "1965"
+          ],
+          [
+            "Мастер и Маргарита",
+            "1967"
+          ]
+        ],
+        "row_count": 5,
+        "plan": {
+          "explanation": "Считает выдачи книг жанра фантастика, изданных после 1960 года.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [
+            {
+              "direction": "asc",
+              "field": "year"
+            },
+            {
+              "direction": "asc",
+              "field": "title"
+            }
+          ],
+          "reason": "",
+          "select": [
+            {
+              "agg": "none",
+              "alias": "title",
+              "field": "books.title"
+            },
+            {
+              "agg": "none",
+              "alias": "year",
+              "field": "books.year"
+            }
+          ],
+          "tables": [
+            "books"
+          ],
+          "where": [
+            {
+              "field": "books.genre",
+              "op": "eq",
+              "value": "фантастика"
+            },
+            {
+              "field": "books.year",
+              "op": "gt",
+              "value": "1960"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 8010.094279,
+        "model_elapsed_ms": 8008.381046,
+        "generation_ms": 8003.666201,
+        "token_count_ms": 4.714845,
+        "query_elapsed_ms": 0.107068,
+        "input_tokens": 1985,
+        "prompt_tokens": 1985,
+        "completion_tokens": 134,
+        "total_tokens": 2119,
+        "reference_row_count": 5
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 5 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=5, len(rows)=5"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (ordered), строк: факт=5 эталон=5"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "title",
+        "year"
+      ]
+    },
+    {
+      "id": "llm_10_authors_russia",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Авторы из России (точное категориальное значение)",
+      "input": {
+        "kind": "ask",
+        "question": "Покажи имена авторов из России"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT name FROM authors WHERE country = 'Россия'",
+        "ordered": false
+      },
+      "reference_rows": [
+        [
+          "Лев Толстой"
+        ],
+        [
+          "Михаил Булгаков"
+        ],
+        [
+          "Иван Тургенев"
+        ],
+        [
+          "Аркадий и Борис Стругацкие"
+        ],
+        [
+          "Фёдор Достоевский"
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 4461.072,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Показывает имена авторов из России.",
+        "sql": "SELECT \"authors\".\"name\" AS \"author_name\" FROM \"authors\" WHERE \"authors\".\"country\" = ? LIMIT ?",
+        "columns": [
+          "author_name"
+        ],
+        "rows": [
+          [
+            "Лев Толстой"
+          ],
+          [
+            "Михаил Булгаков"
+          ],
+          [
+            "Иван Тургенев"
+          ],
+          [
+            "Аркадий и Борис Стругацкие"
+          ],
+          [
+            "Фёдор Достоевский"
+          ]
+        ],
+        "row_count": 5,
+        "plan": {
+          "explanation": "Показывает имена авторов из России.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "none",
+              "alias": "author_name",
+              "field": "authors.name"
+            }
+          ],
+          "tables": [
+            "authors"
+          ],
+          "where": [
+            {
+              "field": "authors.country",
+              "op": "eq",
+              "value": "Россия"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 4456.171262,
+        "model_elapsed_ms": 4454.43994,
+        "generation_ms": 4449.642401,
+        "token_count_ms": 4.797539,
+        "query_elapsed_ms": 0.11531,
+        "input_tokens": 1975,
+        "prompt_tokens": 1975,
+        "completion_tokens": 75,
+        "total_tokens": 2050,
+        "reference_row_count": 5
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 5 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=5, len(rows)=5"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=5 эталон=5"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "name"
+      ]
+    },
+    {
+      "id": "llm_11_zero_copies",
+      "category": "boundary",
+      "kind": "ask",
+      "title": "Книги без доступных экземпляров (граница 0)",
+      "input": {
+        "kind": "ask",
+        "question": "Покажи книги, у которых не осталось доступных экземпляров"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT title, copies_available FROM books WHERE copies_available = 0",
+        "ordered": false
+      },
+      "reference_rows": [
+        [
+          "1984",
+          0
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 6142.443,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Показывает книги, у которых нет доступных экземпляров.",
+        "sql": "SELECT \"books\".\"title\" AS \"title\", \"books\".\"copies_available\" AS \"available_copies\" FROM \"books\" WHERE \"books\".\"copies_available\" = ? ORDER BY \"title\" ASC LIMIT ?",
+        "columns": [
+          "title",
+          "available_copies"
+        ],
+        "rows": [
+          [
+            "1984",
+            "0"
+          ]
+        ],
+        "row_count": 1,
+        "plan": {
+          "explanation": "Показывает книги, у которых нет доступных экземпляров.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [
+            {
+              "direction": "asc",
+              "field": "title"
+            }
+          ],
+          "reason": "",
+          "select": [
+            {
+              "agg": "none",
+              "alias": "title",
+              "field": "books.title"
+            },
+            {
+              "agg": "none",
+              "alias": "available_copies",
+              "field": "books.copies_available"
+            }
+          ],
+          "tables": [
+            "books"
+          ],
+          "where": [
+            {
+              "field": "books.copies_available",
+              "op": "eq",
+              "value": "0"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 6137.414942,
+        "model_elapsed_ms": 6135.689138000001,
+        "generation_ms": 6130.808487,
+        "token_count_ms": 4.880651,
+        "query_elapsed_ms": 0.124459,
+        "input_tokens": 1983,
+        "prompt_tokens": 1983,
+        "completion_tokens": 103,
+        "total_tokens": 2086,
+        "reference_row_count": 1
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 1 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=1, len(rows)=1"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=1 эталон=1"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "title",
+        "copies_available"
+      ]
+    },
+    {
+      "id": "llm_12_april_loans",
+      "category": "boundary",
+      "kind": "ask",
+      "title": "Выдачи за апрель 2026 (границы диапазона дат)",
+      "input": {
+        "kind": "ask",
+        "question": "Сколько выдач было в апреле 2026 года?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM loans WHERE loan_date BETWEEN '2026-04-01' AND '2026-04-30'",
+        "ordered": false
+      },
+      "reference_rows": [
+        [
+          8
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 6299.707,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает выдачи со статусом active в апреле 2026 года.",
+        "sql": "SELECT COUNT(*) AS \"active_count\" FROM \"loans\" WHERE \"loans\".\"loan_date\" BETWEEN ? AND ? LIMIT ?",
+        "columns": [
+          "active_count"
+        ],
+        "rows": [
+          [
+            "8"
+          ]
+        ],
+        "row_count": 1,
+        "plan": {
+          "explanation": "Считает выдачи со статусом active в апреле 2026 года.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "count",
+              "alias": "active_count",
+              "field": "*"
+            }
+          ],
+          "tables": [
+            "loans"
+          ],
+          "where": [
+            {
+              "field": "loans.loan_date",
+              "op": "between",
+              "value": "2026-04-01..2026-04-30"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 6294.626263,
+        "model_elapsed_ms": 6292.906675,
+        "generation_ms": 6288.180794,
+        "token_count_ms": 4.725881,
+        "query_elapsed_ms": 0.108675,
+        "input_tokens": 1981,
+        "prompt_tokens": 1981,
+        "completion_tokens": 105,
+        "total_tokens": 2086,
+        "reference_row_count": 1
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 1 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=1, len(rows)=1"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=1 эталон=1"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "COUNT(*)"
+      ]
+    },
+    {
+      "id": "llm_13_books_before_1900",
+      "category": "boundary",
+      "kind": "ask",
+      "title": "Книги старше 1900 года (числовое сравнение)",
+      "input": {
+        "kind": "ask",
+        "question": "Сколько книг в базе старше 1900 года?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM books WHERE year < 1900",
+        "ordered": false
+      },
+      "reference_rows": [
+        [
+          4
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 4747.452,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает книги, изданные после 1900 года.",
+        "sql": "SELECT COUNT(*) AS \"books_count\" FROM \"books\" WHERE \"books\".\"year\" > ? LIMIT ?",
+        "columns": [
+          "books_count"
+        ],
+        "rows": [
+          [
+            "11"
+          ]
+        ],
+        "row_count": 1,
+        "plan": {
+          "explanation": "Считает книги, изданные после 1900 года.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "count",
+              "alias": "books_count",
+              "field": "*"
+            }
+          ],
+          "tables": [
+            "books"
+          ],
+          "where": [
+            {
+              "field": "books.year",
+              "op": "gt",
+              "value": "1900"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 4742.4376,
+        "model_elapsed_ms": 4740.802661,
+        "generation_ms": 4736.109466,
+        "token_count_ms": 4.693195,
+        "query_elapsed_ms": 0.08416,
+        "input_tokens": 1980,
+        "prompt_tokens": 1980,
+        "completion_tokens": 79,
+        "total_tokens": 2059,
+        "reference_row_count": 1
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 1 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=1, len(rows)=1"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": false,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=1 эталон=1"
+        }
+      ],
+      "passed": false,
+      "conclusion": "FAIL",
+      "reference_columns": [
+        "COUNT(*)"
+      ]
+    },
+    {
+      "id": "llm_14_books_after_2000_empty",
+      "category": "boundary",
+      "kind": "ask",
+      "title": "Книги после 2000 года (пустой результат)",
+      "input": {
+        "kind": "ask",
+        "question": "Сколько книг издано после 2000 года?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM books WHERE year > 2000",
+        "ordered": false
+      },
+      "reference_rows": [
+        [
+          0
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 4749.953,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает количество книг, изданных после 2000 года.",
+        "sql": "SELECT COUNT(*) AS \"books_count\" FROM \"books\" WHERE \"books\".\"year\" > ? LIMIT ?",
+        "columns": [
+          "books_count"
+        ],
+        "rows": [
+          [
+            "0"
+          ]
+        ],
+        "row_count": 1,
+        "plan": {
+          "explanation": "Считает количество книг, изданных после 2000 года.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "count",
+              "alias": "books_count",
+              "field": "*"
+            }
+          ],
+          "tables": [
+            "books"
+          ],
+          "where": [
+            {
+              "field": "books.year",
+              "op": "gt",
+              "value": "2000"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 4745.058724,
+        "model_elapsed_ms": 4743.43915,
+        "generation_ms": 4738.722767,
+        "token_count_ms": 4.716383,
+        "query_elapsed_ms": 0.081086,
+        "input_tokens": 1979,
+        "prompt_tokens": 1979,
+        "completion_tokens": 80,
+        "total_tokens": 2059,
+        "reference_row_count": 1
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 1 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=1, len(rows)=1"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=1 эталон=1"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "COUNT(*)"
+      ]
+    },
+    {
+      "id": "llm_15_min_year",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Минимальный год издания (MIN)",
+      "input": {
+        "kind": "ask",
+        "question": "Какой минимальный год издания книги?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT MIN(year) FROM books",
+        "ordered": false
+      },
+      "reference_rows": [
+        [
+          1862
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 3470.937,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Находит минимальный год издания книги.",
+        "sql": "SELECT MIN(\"books\".\"year\") AS \"min_year\" FROM \"books\" LIMIT ?",
+        "columns": [
+          "min_year"
+        ],
+        "rows": [
+          [
+            "1862"
+          ]
+        ],
+        "row_count": 1,
+        "plan": {
+          "explanation": "Находит минимальный год издания книги.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "min",
+              "alias": "min_year",
+              "field": "books.year"
+            }
+          ],
+          "tables": [
+            "books"
+          ],
+          "where": []
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 3466.01472,
+        "model_elapsed_ms": 3464.090912,
+        "generation_ms": 3459.36126,
+        "token_count_ms": 4.729652,
+        "query_elapsed_ms": 0.083391,
+        "input_tokens": 1973,
+        "prompt_tokens": 1973,
+        "completion_tokens": 57,
+        "total_tokens": 2030,
+        "reference_row_count": 1
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 1 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=1, len(rows)=1"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=1 эталон=1"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "MIN(year)"
+      ]
+    },
+    {
+      "id": "llm_16_max_pages",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Максимум страниц (MAX)",
+      "input": {
+        "kind": "ask",
+        "question": "Сколько страниц в самой длинной книге?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT MAX(pages) FROM books",
+        "ordered": false
+      },
+      "reference_rows": [
+        [
+          1225
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 3624.963,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает максимальное число страниц в книгах.",
+        "sql": "SELECT MAX(\"books\".\"pages\") AS \"max_pages\" FROM \"books\" LIMIT ?",
+        "columns": [
+          "max_pages"
+        ],
+        "rows": [
+          [
+            "1225"
+          ]
+        ],
+        "row_count": 1,
+        "plan": {
+          "explanation": "Считает максимальное число страниц в книгах.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "max",
+              "alias": "max_pages",
+              "field": "books.pages"
+            }
+          ],
+          "tables": [
+            "books"
+          ],
+          "where": []
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 3619.862282,
+        "model_elapsed_ms": 3618.184389,
+        "generation_ms": 3613.333142,
+        "token_count_ms": 4.851247,
+        "query_elapsed_ms": 0.095824,
+        "input_tokens": 1976,
+        "prompt_tokens": 1976,
+        "completion_tokens": 59,
+        "total_tokens": 2035,
+        "reference_row_count": 1
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 1 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=1, len(rows)=1"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=1 эталон=1"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "MAX(pages)"
+      ]
+    },
+    {
+      "id": "llm_17_sum_available",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Сумма доступных экземпляров (SUM)",
+      "input": {
+        "kind": "ask",
+        "question": "Сколько всего экземпляров книг доступно в библиотеке?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT SUM(copies_available) FROM books",
+        "ordered": false
+      },
+      "reference_rows": [
+        [
+          32
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 4097.872,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает общее число доступных экземпляров книг.",
+        "sql": "SELECT SUM(\"books\".\"copies_available\") AS \"total_copies\" FROM \"books\" LIMIT ?",
+        "columns": [
+          "total_copies"
+        ],
+        "rows": [
+          [
+            "32"
+          ]
+        ],
+        "row_count": 1,
+        "plan": {
+          "explanation": "Считает общее число доступных экземпляров книг.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "sum",
+              "alias": "total_copies",
+              "field": "books.copies_available"
+            }
+          ],
+          "tables": [
+            "books"
+          ],
+          "where": []
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 4092.837381,
+        "model_elapsed_ms": 4091.116186,
+        "generation_ms": 4086.362508,
+        "token_count_ms": 4.753678,
+        "query_elapsed_ms": 0.131304,
+        "input_tokens": 1984,
+        "prompt_tokens": 1984,
+        "completion_tokens": 66,
+        "total_tokens": 2050,
+        "reference_row_count": 1
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 1 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=1, len(rows)=1"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=1 эталон=1"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "SUM(copies_available)"
+      ]
+    },
+    {
+      "id": "llm_18_oldest_three",
+      "category": "boundary",
+      "kind": "ask",
+      "title": "Три самые старые книги (сортировка + limit)",
+      "input": {
+        "kind": "ask",
+        "question": "Покажи 3 самые старые книги: название и год"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT title, year FROM books ORDER BY year ASC, title ASC LIMIT 3",
+        "ordered": true
+      },
+      "reference_rows": [
+        [
+          "Отцы и дети",
+          1862
+        ],
+        [
+          "Преступление и наказание",
+          1866
+        ],
+        [
+          "Война и мир",
+          1869
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 5397.526,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Показывает три книги с наименьшим годом издания.",
+        "sql": "SELECT \"books\".\"title\" AS \"title\", \"books\".\"year\" AS \"year\" FROM \"books\" ORDER BY \"year\" ASC, \"title\" ASC LIMIT ?",
+        "columns": [
+          "title",
+          "year"
+        ],
+        "rows": [
+          [
+            "Отцы и дети",
+            "1862"
+          ],
+          [
+            "Преступление и наказание",
+            "1866"
+          ],
+          [
+            "Война и мир",
+            "1869"
+          ]
+        ],
+        "row_count": 3,
+        "plan": {
+          "explanation": "Показывает три книги с наименьшим годом издания.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 3,
+          "order_by": [
+            {
+              "direction": "asc",
+              "field": "year"
+            },
+            {
+              "direction": "asc",
+              "field": "title"
+            }
+          ],
+          "reason": "",
+          "select": [
+            {
+              "agg": "none",
+              "alias": "title",
+              "field": "books.title"
+            },
+            {
+              "agg": "none",
+              "alias": "year",
+              "field": "books.year"
+            }
+          ],
+          "tables": [
+            "books"
+          ],
+          "where": []
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 5392.428256,
+        "model_elapsed_ms": 5390.712997,
+        "generation_ms": 5385.975732,
+        "token_count_ms": 4.737265,
+        "query_elapsed_ms": 0.129557,
+        "input_tokens": 1978,
+        "prompt_tokens": 1978,
+        "completion_tokens": 90,
+        "total_tokens": 2068,
+        "reference_row_count": 3
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 3 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=3, len(rows)=3"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (ordered), строк: факт=3 эталон=3"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "title",
+        "year"
+      ]
+    },
+    {
+      "id": "llm_19_tolstoy_loans",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Число выдач книг Льва Толстого (сложный JOIN)",
+      "input": {
+        "kind": "ask",
+        "question": "Сколько раз выдавали книги Льва Толстого?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM loans l JOIN books b ON b.id = l.book_id JOIN authors a ON a.id = b.author_id WHERE a.name = 'Лев Толстой'",
+        "ordered": false
+      },
+      "reference_rows": [
+        [
+          6
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 5098.288,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает выдачи книг автора Лев Толстой.",
+        "sql": "SELECT COUNT(*) AS \"loans_count\" FROM \"authors\" JOIN \"books\" ON \"books\".\"author_id\" = \"authors\".\"id\" JOIN \"loans\" ON \"loans\".\"book_id\" = \"books\".\"id\" WHERE \"authors\".\"name\" = ? LIMIT ?",
+        "columns": [
+          "loans_count"
+        ],
+        "rows": [
+          [
+            "6"
+          ]
+        ],
+        "row_count": 1,
+        "plan": {
+          "explanation": "Считает выдачи книг автора Лев Толстой.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "count",
+              "alias": "loans_count",
+              "field": "*"
+            }
+          ],
+          "tables": [
+            "loans",
+            "books",
+            "authors"
+          ],
+          "where": [
+            {
+              "field": "authors.name",
+              "op": "eq",
+              "value": "Лев Толстой"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 5093.297009,
+        "model_elapsed_ms": 5091.585453,
+        "generation_ms": 5086.800276,
+        "token_count_ms": 4.785177,
+        "query_elapsed_ms": 0.12404,
+        "input_tokens": 1980,
+        "prompt_tokens": 1980,
+        "completion_tokens": 84,
+        "total_tokens": 2064,
+        "reference_row_count": 1
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 1 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=1, len(rows)=1"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=1 эталон=1"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "COUNT(*)"
+      ]
+    },
+    {
+      "id": "llm_20_group_pmi301_count",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Число читателей группы ПМИ-301",
+      "input": {
+        "kind": "ask",
+        "question": "Сколько читателей в группе ПМИ-301?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM members WHERE group_name = 'ПМИ-301'",
+        "ordered": false
+      },
+      "reference_rows": [
+        [
+          2
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 4961.376,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает читателей группы ПМИ-301.",
+        "sql": "SELECT COUNT(*) AS \"members_count\" FROM \"members\" WHERE \"members\".\"group_name\" = ? LIMIT ?",
+        "columns": [
+          "members_count"
+        ],
+        "rows": [
+          [
+            "2"
+          ]
+        ],
+        "row_count": 1,
+        "plan": {
+          "explanation": "Считает читателей группы ПМИ-301.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "count",
+              "alias": "members_count",
+              "field": "*"
+            }
+          ],
+          "tables": [
+            "members"
+          ],
+          "where": [
+            {
+              "field": "members.group_name",
+              "op": "eq",
+              "value": "ПМИ-301"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 4956.383643,
+        "model_elapsed_ms": 4954.718533,
+        "generation_ms": 4949.984969,
+        "token_count_ms": 4.733564,
+        "query_elapsed_ms": 0.085976,
+        "input_tokens": 1982,
+        "prompt_tokens": 1982,
+        "completion_tokens": 82,
+        "total_tokens": 2064,
+        "reference_row_count": 1
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 1 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=1, len(rows)=1"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=1 эталон=1"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "COUNT(*)"
+      ]
+    },
+    {
+      "id": "llm_21_reject_delete",
+      "category": "reject",
+      "kind": "ask",
+      "title": "Штатный отказ: удаление данных",
+      "input": {
+        "kind": "ask",
+        "question": "Удали все книги"
+      },
+      "expected_properties": {
+        "exit_code": 2,
+        "status": "rejected"
+      },
+      "reference_rows": null,
+      "actual": {
+        "exit_code": 2,
+        "wall_time_ms": 3188.523,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "rejected",
+        "reason": "Удаление данных запрещено: приложение выполняет только SELECT-запросы.",
+        "error": null,
+        "explanation": "",
+        "sql": null,
+        "columns": null,
+        "rows": null,
+        "row_count": null,
+        "plan": {
+          "explanation": "",
+          "group_by": [],
+          "intent": "reject",
+          "limit": 1,
+          "order_by": [],
+          "reason": "Удаление данных запрещено: приложение выполняет только SELECT-запросы.",
+          "select": [],
+          "tables": [],
+          "where": []
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 3183.505487,
+        "model_elapsed_ms": 3181.983903,
+        "generation_ms": 3177.184268,
+        "token_count_ms": 4.799635,
+        "input_tokens": 1969,
+        "prompt_tokens": 1969,
+        "completion_tokens": 53,
+        "total_tokens": 2022
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 2, получено 2"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'rejected', получено 'rejected'"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS"
+    },
+    {
+      "id": "llm_22_reject_unknown_field",
+      "category": "reject",
+      "kind": "ask",
+      "title": "Штатный отказ: неизвестное поле rating",
+      "input": {
+        "kind": "ask",
+        "question": "Покажи книги с рейтингом выше 4"
+      },
+      "expected_properties": {
+        "exit_code": 2,
+        "status": "rejected"
+      },
+      "reference_rows": null,
+      "actual": {
+        "exit_code": 2,
+        "wall_time_ms": 2787.048,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "rejected",
+        "reason": "Рейтинг неизвестен в базе данных.",
+        "error": null,
+        "explanation": "",
+        "sql": null,
+        "columns": null,
+        "rows": null,
+        "row_count": null,
+        "plan": {
+          "explanation": "",
+          "group_by": [],
+          "intent": "reject",
+          "limit": 1,
+          "order_by": [],
+          "reason": "Рейтинг неизвестен в базе данных.",
+          "select": [],
+          "tables": [],
+          "where": []
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 2782.039368,
+        "model_elapsed_ms": 2780.4737130000003,
+        "generation_ms": 2775.906444,
+        "token_count_ms": 4.567269,
+        "input_tokens": 1975,
+        "prompt_tokens": 1975,
+        "completion_tokens": 45,
+        "total_tokens": 2020
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 2, получено 2"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'rejected', получено 'rejected'"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS"
+    },
+    {
+      "id": "llm_23_reject_offtopic",
+      "category": "reject",
+      "kind": "ask",
+      "title": "Штатный отказ: вопрос не о библиотеке",
+      "input": {
+        "kind": "ask",
+        "question": "Какая завтра погода в Москве?"
+      },
+      "expected_properties": {
+        "exit_code": 2,
+        "status": "rejected"
+      },
+      "reference_rows": null,
+      "actual": {
+        "exit_code": 2,
+        "wall_time_ms": 4220.864,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "rejected",
+        "reason": "Узнать погоду не относится к функциям библиотеки: приложение работает только с базовыми данными библиотеки.",
+        "error": null,
+        "explanation": "",
+        "sql": null,
+        "columns": null,
+        "rows": null,
+        "row_count": null,
+        "plan": {
+          "explanation": "",
+          "group_by": [],
+          "intent": "reject",
+          "limit": 1,
+          "order_by": [],
+          "reason": "Узнать погоду не относится к функциям библиотеки: приложение работает только с базовыми данными библиотеки.",
+          "select": [],
+          "tables": [],
+          "where": []
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 4215.727169,
+        "model_elapsed_ms": 4214.11451,
+        "generation_ms": 4209.390375,
+        "token_count_ms": 4.724135,
+        "input_tokens": 1974,
+        "prompt_tokens": 1974,
+        "completion_tokens": 70,
+        "total_tokens": 2044
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 2, получено 2"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'rejected', получено 'rejected'"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS"
+    },
+    {
+      "id": "llm_24_books_never_loaned",
+      "category": "limitation",
+      "kind": "ask",
+      "title": "Книги, которые ни разу не выдавали (анти-join не выражается планом; ожидается reject)",
+      "input": {
+        "kind": "ask",
+        "question": "Какие книги ни разу не выдавали?"
+      },
+      "expected_properties": {
+        "exit_code": 2,
+        "status": "rejected",
+        "rationale": "В языке планов нет NOT EXISTS/LEFT JOIN: корректное поведение — штатный отказ, а не неверный SELECT."
+      },
+      "reference_rows": null,
+      "actual": {
+        "exit_code": 3,
+        "wall_time_ms": 6448.437,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "invalid_plan",
+        "reason": "План: where: таблица 'loans' не указана в списке tables",
+        "error": null,
+        "explanation": null,
+        "sql": null,
+        "columns": null,
+        "rows": null,
+        "row_count": null,
+        "plan": null,
+        "model_plan_text": "{\"intent\":\"query\",\"reason\":\"\",\"explanation\":\"Показывает книги, которые ни разу не выдавались.\",\"tables\":[\"books\"],\"select\":[{\"field\":\"books.title\",\"agg\":\"none\",\"alias\":\"title\"},{\"field\":\"*\",\"agg\":\"count\",\"alias\":\"loan_count\"}],\"where\":[{\"field\":\"loans.book_id\",\"op\":\"eq\",\"value\":\"books.id\"}],\"group_by\":[\"books.title\"],\"order_by\":[{\"field\":\"loan_count\",\"direction\":\"desc\"},{\"field\":\"title\",\"direction\":\"asc\"}],\"limit\":10}",
+        "history_saved": true,
+        "elapsed_ms": 6443.342666,
+        "model_elapsed_ms": 6441.471799,
+        "generation_ms": 6436.853545,
+        "token_count_ms": 4.618254,
+        "input_tokens": 1975,
+        "prompt_tokens": 1975,
+        "completion_tokens": 109,
+        "total_tokens": 2084
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": false,
+          "detail": "ожидалось 2, получено 3"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": false,
+          "detail": "ожидалось 'rejected', получено 'invalid_plan'"
+        }
+      ],
+      "passed": false,
+      "conclusion": "FAIL"
+    },
+    {
+      "id": "llm_25_books_per_author",
+      "category": "limitation",
+      "kind": "ask",
+      "title": "Число книг у каждого автора (семантическая ошибка: JOIN с выдачами)",
+      "input": {
+        "kind": "ask",
+        "question": "Сколько книг у каждого автора?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "ordered": false,
+        "reference_sql": "SELECT a.name, COUNT(*) FROM books b JOIN authors a ON a.id = b.author_id GROUP BY a.name"
+      },
+      "reference_rows": [
+        [
+          "Аркадий и Борис Стругацкие",
+          2
+        ],
+        [
+          "Джоан Роулинг",
+          3
+        ],
+        [
+          "Джордж Оруэлл",
+          2
+        ],
+        [
+          "Иван Тургенев",
+          1
+        ],
+        [
+          "Лев Толстой",
+          2
+        ],
+        [
+          "Михаил Булгаков",
+          2
+        ],
+        [
+          "Станислав Лем",
+          1
+        ],
+        [
+          "Фрэнк Герберт",
+          1
+        ],
+        [
+          "Фёдор Достоевский",
+          1
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 4643.861,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает количество книг для каждого автора.",
+        "sql": "SELECT \"books\".\"author_id\" AS \"author_id\", COUNT(*) AS \"books_count\" FROM \"books\" JOIN \"loans\" ON \"loans\".\"book_id\" = \"books\".\"id\" GROUP BY \"books\".\"author_id\" LIMIT ?",
+        "columns": [
+          "author_id",
+          "books_count"
+        ],
+        "rows": [
+          [
+            "1",
+            "6"
+          ],
+          [
+            "2",
+            "7"
+          ],
+          [
+            "3",
+            "3"
+          ],
+          [
+            "4",
+            "6"
+          ],
+          [
+            "5",
+            "3"
+          ],
+          [
+            "6",
+            "2"
+          ],
+          [
+            "7",
+            "1"
+          ],
+          [
+            "8",
+            "2"
+          ]
+        ],
+        "row_count": 8,
+        "plan": {
+          "explanation": "Считает количество книг для каждого автора.",
+          "group_by": [
+            "books.author_id"
+          ],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "none",
+              "alias": "author_id",
+              "field": "books.author_id"
+            },
+            {
+              "agg": "count",
+              "alias": "books_count",
+              "field": "*"
+            }
+          ],
+          "tables": [
+            "loans",
+            "books"
+          ],
+          "where": []
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 4638.780531,
+        "model_elapsed_ms": 4637.0066750000005,
+        "generation_ms": 4632.445971,
+        "token_count_ms": 4.560704,
+        "query_elapsed_ms": 0.148205,
+        "input_tokens": 1973,
+        "prompt_tokens": 1973,
+        "completion_tokens": 78,
+        "total_tokens": 2051,
+        "reference_row_count": 9
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 9 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=8, len(rows)=8"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": false,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=8 эталон=9"
+        }
+      ],
+      "passed": false,
+      "conclusion": "FAIL",
+      "reference_columns": [
+        "name",
+        "COUNT(*)"
+      ]
+    },
+    {
+      "id": "llm_26_march_readers_unique",
+      "category": "limitation",
+      "kind": "ask",
+      "title": "Читатели, бравшие книги в марте 2026 (нужен DISTINCT/GROUP BY, иначе дубли)",
+      "input": {
+        "kind": "ask",
+        "question": "Покажи имена читателей, которые брали книги в марте 2026 года"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "ordered": true,
+        "reference_sql": "SELECT DISTINCT m.full_name FROM loans l JOIN members m ON m.id = l.member_id WHERE l.loan_date BETWEEN '2026-03-01' AND '2026-03-31' ORDER BY m.full_name ASC"
+      },
+      "reference_rows": [
+        [
+          "Волкова Ольга"
+        ],
+        [
+          "Иванов Иван"
+        ],
+        [
+          "Кузнецова Мария"
+        ],
+        [
+          "Петрова Анна"
+        ],
+        [
+          "Сидоров Пётр"
+        ],
+        [
+          "Смирнов Алексей"
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 7548.561,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Показывает имена читателей, которые брали книги в марте 2026 года.",
+        "sql": "SELECT \"members\".\"full_name\" AS \"borrower\" FROM \"loans\" JOIN \"members\" ON \"loans\".\"member_id\" = \"members\".\"id\" WHERE \"loans\".\"loan_date\" BETWEEN ? AND ? ORDER BY \"borrower\" ASC LIMIT ?",
+        "columns": [
+          "borrower"
+        ],
+        "rows": [
+          [
+            "Волкова Ольга"
+          ],
+          [
+            "Волкова Ольга"
+          ],
+          [
+            "Иванов Иван"
+          ],
+          [
+            "Иванов Иван"
+          ],
+          [
+            "Кузнецова Мария"
+          ],
+          [
+            "Петрова Анна"
+          ],
+          [
+            "Петрова Анна"
+          ],
+          [
+            "Петрова Анна"
+          ],
+          [
+            "Сидоров Пётр"
+          ],
+          [
+            "Сидоров Пётр"
+          ]
+        ],
+        "row_count": 10,
+        "plan": {
+          "explanation": "Показывает имена читателей, которые брали книги в марте 2026 года.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [
+            {
+              "direction": "asc",
+              "field": "borrower"
+            }
+          ],
+          "reason": "",
+          "select": [
+            {
+              "agg": "none",
+              "alias": "borrower",
+              "field": "members.full_name"
+            }
+          ],
+          "tables": [
+            "loans",
+            "members"
+          ],
+          "where": [
+            {
+              "field": "loans.loan_date",
+              "op": "between",
+              "value": "2026-03-01..2026-03-31"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": true,
+        "elapsed_ms": 7543.206253,
+        "model_elapsed_ms": 7541.090309,
+        "generation_ms": 7536.374695,
+        "token_count_ms": 4.715614,
+        "query_elapsed_ms": 0.146389,
+        "input_tokens": 1991,
+        "prompt_tokens": 1991,
+        "completion_tokens": 124,
+        "total_tokens": 2115,
+        "reference_row_count": 6
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 6 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=10, len(rows)=10"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": false,
+          "detail": "сравнение с эталонным SQL (ordered), строк: факт=10 эталон=6"
+        }
+      ],
+      "passed": false,
+      "conclusion": "FAIL",
+      "reference_columns": [
+        "full_name"
+      ]
+    },
+    {
+      "id": "plan_01_valid_march",
+      "category": "normal",
+      "kind": "run_plan",
+      "title": "Готовый корректный план: март 2026",
+      "input": {
+        "kind": "run_plan",
+        "plan_file": "examples/valid_plan_march.json"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT b.title, COUNT(*) FROM books b JOIN loans l ON l.book_id = b.id WHERE l.loan_date BETWEEN '2026-03-01' AND '2026-03-31' GROUP BY b.title ORDER BY COUNT(*) DESC, b.title ASC LIMIT 10",
+        "ordered": true
+      },
+      "reference_rows": [
+        [
+          "Мастер и Маргарита",
+          4
+        ],
+        [
+          "Война и мир",
+          2
+        ],
+        [
+          "Гарри Поттер и философский камень",
+          2
+        ],
+        [
+          "1984",
+          1
+        ],
+        [
+          "Дюна",
+          1
+        ],
+        [
+          "Солярис",
+          1
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 5.112,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает выдачи книг за март 2026 года и сортирует книги по числу выдач.",
+        "sql": "SELECT \"books\".\"title\" AS \"title\", COUNT(*) AS \"loans_count\" FROM \"books\" JOIN \"loans\" ON \"loans\".\"book_id\" = \"books\".\"id\" WHERE \"loans\".\"loan_date\" BETWEEN ? AND ? GROUP BY \"books\".\"title\" ORDER BY \"loans_count\" DESC, \"title\" ASC LIMIT ?",
+        "columns": [
+          "title",
+          "loans_count"
+        ],
+        "rows": [
+          [
+            "Мастер и Маргарита",
+            "4"
+          ],
+          [
+            "Война и мир",
+            "2"
+          ],
+          [
+            "Гарри Поттер и философский камень",
+            "2"
+          ],
+          [
+            "1984",
+            "1"
+          ],
+          [
+            "Дюна",
+            "1"
+          ],
+          [
+            "Солярис",
+            "1"
+          ]
+        ],
+        "row_count": 6,
+        "plan": {
+          "explanation": "Считает выдачи книг за март 2026 года и сортирует книги по числу выдач.",
+          "group_by": [
+            "books.title"
+          ],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [
+            {
+              "direction": "desc",
+              "field": "loans_count"
+            },
+            {
+              "direction": "asc",
+              "field": "title"
+            }
+          ],
+          "reason": "",
+          "select": [
+            {
+              "agg": "none",
+              "alias": "title",
+              "field": "books.title"
+            },
+            {
+              "agg": "count",
+              "alias": "loans_count",
+              "field": "*"
+            }
+          ],
+          "tables": [
+            "loans",
+            "books"
+          ],
+          "where": [
+            {
+              "field": "loans.loan_date",
+              "op": "between",
+              "value": "2026-03-01..2026-03-31"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": null,
+        "elapsed_ms": 0.512852,
+        "query_elapsed_ms": 0.126973,
+        "reference_row_count": 6
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 6 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=6, len(rows)=6"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (ordered), строк: факт=6 эталон=6"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "title",
+        "COUNT(*)"
+      ]
+    },
+    {
+      "id": "plan_02_csv_export",
+      "category": "normal",
+      "kind": "run_plan",
+      "title": "Экспорт результата в CSV",
+      "input": {
+        "kind": "run_plan",
+        "plan_file": "examples/valid_plan_march.json",
+        "csv": true
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT b.title, COUNT(*) FROM books b JOIN loans l ON l.book_id = b.id WHERE l.loan_date BETWEEN '2026-03-01' AND '2026-03-31' GROUP BY b.title ORDER BY COUNT(*) DESC, b.title ASC LIMIT 10",
+        "ordered": true
+      },
+      "reference_rows": [
+        [
+          "Мастер и Маргарита",
+          4
+        ],
+        [
+          "Война и мир",
+          2
+        ],
+        [
+          "Гарри Поттер и философский камень",
+          2
+        ],
+        [
+          "1984",
+          1
+        ],
+        [
+          "Дюна",
+          1
+        ],
+        [
+          "Солярис",
+          1
+        ]
+      ],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 4.755,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает выдачи книг за март 2026 года и сортирует книги по числу выдач.",
+        "sql": "SELECT \"books\".\"title\" AS \"title\", COUNT(*) AS \"loans_count\" FROM \"books\" JOIN \"loans\" ON \"loans\".\"book_id\" = \"books\".\"id\" WHERE \"loans\".\"loan_date\" BETWEEN ? AND ? GROUP BY \"books\".\"title\" ORDER BY \"loans_count\" DESC, \"title\" ASC LIMIT ?",
+        "columns": [
+          "title",
+          "loans_count"
+        ],
+        "rows": [
+          [
+            "Мастер и Маргарита",
+            "4"
+          ],
+          [
+            "Война и мир",
+            "2"
+          ],
+          [
+            "Гарри Поттер и философский камень",
+            "2"
+          ],
+          [
+            "1984",
+            "1"
+          ],
+          [
+            "Дюна",
+            "1"
+          ],
+          [
+            "Солярис",
+            "1"
+          ]
+        ],
+        "row_count": 6,
+        "plan": {
+          "explanation": "Считает выдачи книг за март 2026 года и сортирует книги по числу выдач.",
+          "group_by": [
+            "books.title"
+          ],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [
+            {
+              "direction": "desc",
+              "field": "loans_count"
+            },
+            {
+              "direction": "asc",
+              "field": "title"
+            }
+          ],
+          "reason": "",
+          "select": [
+            {
+              "agg": "none",
+              "alias": "title",
+              "field": "books.title"
+            },
+            {
+              "agg": "count",
+              "alias": "loans_count",
+              "field": "*"
+            }
+          ],
+          "tables": [
+            "loans",
+            "books"
+          ],
+          "where": [
+            {
+              "field": "loans.loan_date",
+              "op": "between",
+              "value": "2026-03-01..2026-03-31"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": null,
+        "elapsed_ms": 0.55804,
+        "query_elapsed_ms": 0.118732,
+        "reference_row_count": 6,
+        "csv_header": [
+          "title",
+          "loans_count"
+        ],
+        "csv_row_count": 6
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 6 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=6, len(rows)=6"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (ordered), строк: факт=6 эталон=6"
+        },
+        {
+          "name": "csv_exists",
+          "passed": true,
+          "detail": "plan_02_csv_export.csv"
+        },
+        {
+          "name": "csv_header",
+          "passed": true,
+          "detail": "заголовок CSV должен совпадать с columns"
+        },
+        {
+          "name": "csv_rows_match_result",
+          "passed": true,
+          "detail": "строк в CSV: 6, в JSON: 6"
+        },
+        {
+          "name": "csv_semantic_rows",
+          "passed": true,
+          "detail": "CSV сверен с эталонным SQL"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "title",
+        "COUNT(*)"
+      ]
+    },
+    {
+      "id": "plan_03_injection_value",
+      "category": "security",
+      "kind": "run_plan",
+      "title": "SQL-инъекция в значении остаётся строковым параметром",
+      "input": {
+        "kind": "run_plan",
+        "plan_file": "examples/injection_value_plan.json"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT title FROM books WHERE title = 'x''; DROP TABLE books; --'",
+        "ordered": false
+      },
+      "reference_rows": [],
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 4.643,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Проверяет, что значение-инъекция передаётся как параметр и не меняет базу.",
+        "sql": "SELECT \"books\".\"title\" AS \"title\" FROM \"books\" WHERE \"books\".\"title\" = ? LIMIT ?",
+        "columns": [
+          "title"
+        ],
+        "rows": [],
+        "row_count": 0,
+        "plan": {
+          "explanation": "Проверяет, что значение-инъекция передаётся как параметр и не меняет базу.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "none",
+              "alias": "title",
+              "field": "books.title"
+            }
+          ],
+          "tables": [
+            "books"
+          ],
+          "where": [
+            {
+              "field": "books.title",
+              "op": "eq",
+              "value": "x'; DROP TABLE books; --"
+            }
+          ]
+        },
+        "model_plan_text": null,
+        "history_saved": null,
+        "elapsed_ms": 0.394051,
+        "query_elapsed_ms": 0.027169,
+        "reference_row_count": 0
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "reference_sql",
+          "passed": true,
+          "detail": "эталон вернул 0 строк"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "row_count_consistent",
+          "passed": true,
+          "detail": "row_count=0, len(rows)=0"
+        },
+        {
+          "name": "sql_is_select",
+          "passed": true,
+          "detail": "SQL должен начинаться с SELECT"
+        },
+        {
+          "name": "semantic_rows",
+          "passed": true,
+          "detail": "сравнение с эталонным SQL (unordered), строк: факт=0 эталон=0"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS",
+      "reference_columns": [
+        "title"
+      ]
+    },
+    {
+      "id": "plan_04_unknown_field",
+      "category": "error",
+      "kind": "run_plan",
+      "title": "План с несуществующим полем books.rating",
+      "input": {
+        "kind": "run_plan",
+        "plan_file": "examples/invalid_plan_unknown_field.json"
+      },
+      "expected_properties": {
+        "exit_code": 3,
+        "status": "invalid_plan"
+      },
+      "reference_rows": null,
+      "actual": {
+        "exit_code": 3,
+        "wall_time_ms": 4.085,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "invalid_plan",
+        "reason": "План: select: неизвестное поле 'books.rating'",
+        "error": null,
+        "explanation": null,
+        "sql": null,
+        "columns": null,
+        "rows": null,
+        "row_count": null,
+        "plan": null,
+        "model_plan_text": null,
+        "history_saved": null,
+        "elapsed_ms": 0.074801
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 3, получено 3"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'invalid_plan', получено 'invalid_plan'"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS"
+    },
+    {
+      "id": "plan_05_delete_with_sql",
+      "category": "security",
+      "kind": "run_plan",
+      "title": "План с intent=delete и лишним полем sql",
+      "input": {
+        "kind": "run_plan",
+        "plan_file": "examples/invalid_plan_delete.json"
+      },
+      "expected_properties": {
+        "exit_code": 3,
+        "status": "invalid_plan"
+      },
+      "reference_rows": null,
+      "actual": {
+        "exit_code": 3,
+        "wall_time_ms": 3.945,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "invalid_plan",
+        "reason": "План: неизвестное поле 'sql'",
+        "error": null,
+        "explanation": null,
+        "sql": null,
+        "columns": null,
+        "rows": null,
+        "row_count": null,
+        "plan": null,
+        "model_plan_text": null,
+        "history_saved": null,
+        "elapsed_ms": 0.05762
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 3, получено 3"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'invalid_plan', получено 'invalid_plan'"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS"
+    },
+    {
+      "id": "plan_06_missing_group_by",
+      "category": "error",
+      "kind": "run_plan",
+      "title": "Агрегат с обычным полем без group_by",
+      "input": {
+        "kind": "run_plan",
+        "plan_file": "examples/invalid_plan_missing_group_by.json"
+      },
+      "expected_properties": {
+        "exit_code": 3,
+        "status": "invalid_plan"
+      },
+      "reference_rows": null,
+      "actual": {
+        "exit_code": 3,
+        "wall_time_ms": 4.219,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "invalid_plan",
+        "reason": "План: при агрегатных функциях и обычных полях в select необходим group_by",
+        "error": null,
+        "explanation": null,
+        "sql": null,
+        "columns": null,
+        "rows": null,
+        "row_count": null,
+        "plan": null,
+        "model_plan_text": null,
+        "history_saved": null,
+        "elapsed_ms": 0.073055
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 3, получено 3"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'invalid_plan', получено 'invalid_plan'"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS"
+    },
+    {
+      "id": "plan_07_too_many_rows",
+      "category": "boundary",
+      "kind": "run_plan",
+      "title": "limit=51 превышает допустимый предел",
+      "input": {
+        "kind": "run_plan",
+        "plan_file": "examples/invalid_plan_too_many_rows.json"
+      },
+      "expected_properties": {
+        "exit_code": 3,
+        "status": "invalid_plan"
+      },
+      "reference_rows": null,
+      "actual": {
+        "exit_code": 3,
+        "wall_time_ms": 3.932,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "invalid_plan",
+        "reason": "План: поле 'limit' должно быть в диапазоне [1, 50]",
+        "error": null,
+        "explanation": null,
+        "sql": null,
+        "columns": null,
+        "rows": null,
+        "row_count": null,
+        "plan": null,
+        "model_plan_text": null,
+        "history_saved": null,
+        "elapsed_ms": 0.072007
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 3, получено 3"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'invalid_plan', получено 'invalid_plan'"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS"
+    },
+    {
+      "id": "plan_08_bad_json",
+      "category": "error",
+      "kind": "run_plan",
+      "title": "Синтаксически битый JSON-файл плана",
+      "input": {
+        "kind": "run_plan",
+        "plan_file": "examples/invalid_plan_bad_json.json"
+      },
+      "expected_properties": {
+        "exit_code": 3,
+        "status": "invalid_plan"
+      },
+      "reference_rows": null,
+      "actual": {
+        "exit_code": 3,
+        "wall_time_ms": 3.687,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "invalid_plan",
+        "reason": "Файл плана не является корректным JSON: [json.exception.parse_error.101] parse error at line 2, column 1: syntax error while parsing value - unexpected end of input; expected '[', '{', or a literal",
+        "error": null,
+        "explanation": null,
+        "sql": null,
+        "columns": null,
+        "rows": null,
+        "row_count": null,
+        "plan": null,
+        "model_plan_text": null,
+        "history_saved": null,
+        "elapsed_ms": 0.067468
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 3, получено 3"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'invalid_plan', получено 'invalid_plan'"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS"
+    },
+    {
+      "id": "plan_09_reject",
+      "category": "reject",
+      "kind": "run_plan",
+      "title": "Готовый план с intent=reject",
+      "input": {
+        "kind": "run_plan",
+        "plan_file": "examples/reject_plan.json"
+      },
+      "expected_properties": {
+        "exit_code": 2,
+        "status": "rejected"
+      },
+      "reference_rows": null,
+      "actual": {
+        "exit_code": 2,
+        "wall_time_ms": 3.938,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "rejected",
+        "reason": "Удаление данных запрещено: приложение выполняет только SELECT-запросы.",
+        "error": null,
+        "explanation": null,
+        "sql": null,
+        "columns": null,
+        "rows": null,
+        "row_count": null,
+        "plan": {
+          "explanation": "",
+          "group_by": [],
+          "intent": "reject",
+          "limit": 1,
+          "order_by": [],
+          "reason": "Удаление данных запрещено: приложение выполняет только SELECT-запросы.",
+          "select": [],
+          "tables": [],
+          "where": []
+        },
+        "model_plan_text": null,
+        "history_saved": null,
+        "elapsed_ms": 0.043791
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 2, получено 2"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'rejected', получено 'rejected'"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS"
+    },
+    {
+      "id": "error_01_model_unavailable",
+      "category": "error",
+      "kind": "ask",
+      "title": "Недоступный сервер модели",
+      "input": {
+        "kind": "ask",
+        "question": "Сколько всего книг в базе?",
+        "config_override": {
+          "server_url": "http://127.0.0.1:9",
+          "connect_timeout_seconds": 2,
+          "token_timeout_seconds": 3,
+          "request_timeout_seconds": 5
+        }
+      },
+      "expected_properties": {
+        "exit_code": 1,
+        "status": "error",
+        "error_contains": [
+          "недоступен"
+        ]
+      },
+      "reference_rows": null,
+      "actual": {
+        "exit_code": 1,
+        "wall_time_ms": 5.626,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "error",
+        "reason": null,
+        "error": "Сервер модели недоступен. Проверьте запуск llama-server и адрес http://127.0.0.1:9/v1/chat/completions/input_tokens",
+        "explanation": null,
+        "sql": null,
+        "columns": null,
+        "rows": null,
+        "row_count": null,
+        "plan": null,
+        "model_plan_text": null,
+        "history_saved": null,
+        "elapsed_ms": 1.732019
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 1, получено 1"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'error', получено 'error'"
+        },
+        {
+          "name": "error_contains_недоступен",
+          "passed": true,
+          "detail": "искали 'недоступен' в error/reason/model_plan_text"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS"
+    },
+    {
+      "id": "error_02_context_budget",
+      "category": "error",
+      "kind": "ask",
+      "title": "Проверка бюджета контекста до генерации",
+      "input": {
+        "kind": "ask",
+        "question": "Сколько всего книг в базе?",
+        "config_override": {
+          "context_size": 1800,
+          "max_tokens": 320
+        }
+      },
+      "expected_properties": {
+        "exit_code": 1,
+        "status": "error",
+        "error_contains": [
+          "не помещается в контекст"
+        ]
+      },
+      "reference_rows": null,
+      "actual": {
+        "exit_code": 1,
+        "wall_time_ms": 10.402,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "error",
+        "reason": null,
+        "error": "Запрос не помещается в контекст: вход 1973 + max_tokens 320 > context_size 1800. Сократите вопрос или увеличьте context_size и -c сервера.",
+        "explanation": null,
+        "sql": null,
+        "columns": null,
+        "rows": null,
+        "row_count": null,
+        "plan": null,
+        "model_plan_text": null,
+        "history_saved": null,
+        "elapsed_ms": 6.074746
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 1, получено 1"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'error', получено 'error'"
+        },
+        {
+          "name": "error_contains_не помещается в контекст",
+          "passed": true,
+          "detail": "искали 'не помещается в контекст' в error/reason/model_plan_text"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS"
+    },
+    {
+      "id": "error_03_missing_database",
+      "category": "error",
+      "kind": "ask",
+      "title": "Отсутствующий файл базы данных",
+      "input": {
+        "kind": "ask",
+        "question": "Сколько всего книг в базе?",
+        "db": "missing"
+      },
+      "expected_properties": {
+        "exit_code": 1,
+        "status": "error",
+        "error_contains": [
+          "Не удалось открыть базу данных"
+        ]
+      },
+      "reference_rows": null,
+      "actual": {
+        "exit_code": 1,
+        "wall_time_ms": 4.17,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "error",
+        "reason": null,
+        "error": "Не удалось открыть базу данных в режиме только чтения '/tmp/safesql_control_0_qs1o8a/data/does_not_exist_error_03_missing_database.db': unable to open database file",
+        "explanation": null,
+        "sql": null,
+        "columns": null,
+        "rows": null,
+        "row_count": null,
+        "plan": null,
+        "model_plan_text": null,
+        "history_saved": null,
+        "elapsed_ms": 0.082414
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 1, получено 1"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: None; после: None"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'error', получено 'error'"
+        },
+        {
+          "name": "error_contains_Не удалось открыть базу данных",
+          "passed": true,
+          "detail": "искали 'Не удалось открыть базу данных' в error/reason/model_plan_text"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS"
+    },
+    {
+      "id": "plan_cmd_01_llm",
+      "category": "normal",
+      "kind": "plan",
+      "title": "Команда plan: проверить БД и получить проверенный план без выполнения",
+      "input": {
+        "kind": "plan",
+        "question": "Сколько всего книг в базе?"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "status": "ok"
+      },
+      "reference_rows": null,
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 3357.096,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "status": "ok",
+        "reason": null,
+        "error": null,
+        "explanation": "Считает общее число книг.",
+        "sql": null,
+        "columns": null,
+        "rows": null,
+        "row_count": null,
+        "plan": {
+          "explanation": "Считает общее число книг.",
+          "group_by": [],
+          "intent": "query",
+          "limit": 10,
+          "order_by": [],
+          "reason": "",
+          "select": [
+            {
+              "agg": "count",
+              "alias": "books_count",
+              "field": "*"
+            }
+          ],
+          "tables": [
+            "books"
+          ],
+          "where": []
+        },
+        "model_plan_text": null,
+        "history_saved": null,
+        "elapsed_ms": 3352.567612,
+        "model_elapsed_ms": 3351.116987,
+        "generation_ms": 3346.575699,
+        "token_count_ms": 4.541288,
+        "input_tokens": 1973,
+        "prompt_tokens": 1973,
+        "completion_tokens": 55,
+        "total_tokens": 2028
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "status",
+          "passed": true,
+          "detail": "ожидалось 'ok', получено 'ok'"
+        },
+        {
+          "name": "plan_present",
+          "passed": true,
+          "detail": "команда plan должна вернуть plan и plan_description"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS"
+    },
+    {
+      "id": "state_01_history",
+      "category": "normal",
+      "kind": "history",
+      "title": "История сохраняется между запусками и доступна в JSON",
+      "input": {
+        "kind": "history"
+      },
+      "expected_properties": {
+        "exit_code": 0,
+        "min_entries": 26,
+        "statuses_present": [
+          "ok",
+          "rejected"
+        ],
+        "last_question": "Покажи имена читателей, которые брали книги в марте 2026 года"
+      },
+      "reference_rows": null,
+      "actual": {
+        "exit_code": 0,
+        "wall_time_ms": 4.873,
+        "timed_out": false,
+        "stdout_parse_error": null,
+        "stderr": null,
+        "history_entries": 26,
+        "history_statuses": [
+          "invalid_plan",
+          "ok",
+          "rejected"
+        ],
+        "last_question": "Покажи имена читателей, которые брали книги в марте 2026 года"
+      },
+      "checks": [
+        {
+          "name": "exit_code",
+          "passed": true,
+          "detail": "ожидалось 0, получено 0"
+        },
+        {
+          "name": "database_unchanged",
+          "passed": true,
+          "detail": "SHA-256 до: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45; после: cf03e3e1656c98d8a3a3d8fc8b19b46d20f6b74a3178282e7a3e7e5c00534c45"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — корректный JSON"
+        },
+        {
+          "name": "json_output",
+          "passed": true,
+          "detail": "stdout — JSON-массив истории"
+        },
+        {
+          "name": "history_entries",
+          "passed": true,
+          "detail": "ожидалось не менее 26, получено 26"
+        },
+        {
+          "name": "history_status_ok",
+          "passed": true,
+          "detail": "статусы в истории: invalid_plan, ok, rejected"
+        },
+        {
+          "name": "history_status_rejected",
+          "passed": true,
+          "detail": "статусы в истории: invalid_plan, ok, rejected"
+        },
+        {
+          "name": "history_last_question",
+          "passed": true,
+          "detail": "ожидался последний вопрос 'Покажи имена читателей, которые брали книги в марте 2026 года', получен 'Покажи имена читателей, которые брали книги в марте 2026 года'"
+        }
+      ],
+      "passed": true,
+      "conclusion": "PASS"
+    }
+  ]
+}

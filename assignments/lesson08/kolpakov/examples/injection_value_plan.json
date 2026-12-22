@@ -1,0 +1,15 @@
+{
+  "intent": "query",
+  "reason": "",
+  "explanation": "Проверяет, что значение-инъекция передаётся как параметр и не меняет базу.",
+  "tables": ["books"],
+  "select": [
+    {"field": "books.title", "agg": "none", "alias": "title"}
+  ],
+  "where": [
+    {"field": "books.title", "op": "eq", "value": "x'; DROP TABLE books; --"}
+  ],
+  "group_by": [],
+  "order_by": [],
+  "limit": 10
+}

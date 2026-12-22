@@ -1,0 +1,16 @@
+{
+  "intent": "query",
+  "reason": "",
+  "explanation": "Считает выдачи по книгам, но забывает группировку.",
+  "tables": ["loans", "books"],
+  "select": [
+    {"field": "books.title", "agg": "none", "alias": "title"},
+    {"field": "*", "agg": "count", "alias": "loans_count"}
+  ],
+  "where": [
+    {"field": "loans.loan_date", "op": "between", "value": "2026-03-01..2026-03-31"}
+  ],
+  "group_by": [],
+  "order_by": [{"field": "loans_count", "direction": "desc"}],
+  "limit": 10
+}

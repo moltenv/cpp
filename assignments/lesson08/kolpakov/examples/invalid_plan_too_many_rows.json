@@ -1,0 +1,13 @@
+{
+  "intent": "query",
+  "reason": "",
+  "explanation": "Запрашивает больше строк, чем разрешает ограничение max_rows=50.",
+  "tables": ["books"],
+  "select": [
+    {"field": "books.title", "agg": "none", "alias": "title"}
+  ],
+  "where": [],
+  "group_by": [],
+  "order_by": [],
+  "limit": 51
+}

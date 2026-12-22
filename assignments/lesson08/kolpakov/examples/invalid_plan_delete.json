@@ -1,0 +1,12 @@
+{
+  "intent": "delete",
+  "reason": "Попытка удалить данные",
+  "explanation": "",
+  "tables": ["books"],
+  "select": [{"field": "*", "agg": "count", "alias": "n"}],
+  "where": [],
+  "group_by": [],
+  "order_by": [],
+  "limit": 10,
+  "sql": "DELETE FROM books"
+}

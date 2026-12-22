@@ -1,0 +1,11 @@
+{
+  "intent": "reject",
+  "reason": "Удаление данных запрещено: приложение выполняет только SELECT-запросы.",
+  "explanation": "",
+  "tables": [],
+  "select": [],
+  "where": [],
+  "group_by": [],
+  "order_by": [],
+  "limit": 1
+}

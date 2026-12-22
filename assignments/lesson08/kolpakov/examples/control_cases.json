@@ -1,0 +1,522 @@
+{
+  "version": 1,
+  "description": "Контрольные примеры safesql: обычные вопросы, границы, штатные отказы, проверка плана и ошибки. Для LLM-кейсов эталон считается независимым SQL по той же демонстрационной БД.",
+  "cases": [
+    {
+      "id": "llm_01_count_books",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Общее число книг",
+      "question": "Сколько всего книг в базе?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM books",
+        "ordered": false
+      }
+    },
+    {
+      "id": "llm_02_active_loans",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Количество активных выдач",
+      "question": "Сколько активных выдач?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM loans WHERE status = 'active'",
+        "ordered": false
+      }
+    },
+    {
+      "id": "llm_03_march_top",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Самые выдаваемые книги за март 2026",
+      "question": "Какие книги чаще всего брали за март 2026?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT b.title, COUNT(*) FROM books b JOIN loans l ON l.book_id = b.id WHERE l.loan_date BETWEEN '2026-03-01' AND '2026-03-31' GROUP BY b.title ORDER BY COUNT(*) DESC, b.title ASC LIMIT 10",
+        "ordered": true
+      }
+    },
+    {
+      "id": "llm_04_overdue_loans",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Количество просроченных выдач",
+      "question": "Сколько просроченных выдач?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM loans WHERE status = 'overdue'",
+        "ordered": false
+      }
+    },
+    {
+      "id": "llm_05_avg_pages_by_genre",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Среднее число страниц по жанрам",
+      "question": "Средняя длина книги в страницах по жанрам",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT genre, AVG(pages) FROM books GROUP BY genre",
+        "ordered": false
+      }
+    },
+    {
+      "id": "llm_06_top3_authors",
+      "category": "boundary",
+      "kind": "ask",
+      "title": "Топ-3 автора по числу книг (limit=3)",
+      "question": "Топ-3 автора по количеству книг в базе",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT a.name, COUNT(*) FROM books b JOIN authors a ON a.id = b.author_id GROUP BY a.name ORDER BY COUNT(*) DESC, a.name ASC LIMIT 3",
+        "ordered": true
+      }
+    },
+    {
+      "id": "llm_07_tolstoy_books",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Число книг Льва Толстого (JOIN двух таблиц)",
+      "question": "Сколько книг написал Лев Толстой?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM books b JOIN authors a ON a.id = b.author_id WHERE a.name = 'Лев Толстой'",
+        "ordered": false
+      }
+    },
+    {
+      "id": "llm_08_master_borrowers",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Кто брал «Мастер и Маргарита» (JOIN трёх таблиц)",
+      "question": "Кто брал книгу «Мастер и Маргарита»?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT DISTINCT m.full_name FROM loans l JOIN books b ON b.id = l.book_id JOIN members m ON m.id = l.member_id WHERE b.title = 'Мастер и Маргарита' ORDER BY m.full_name ASC",
+        "ordered": true
+      }
+    },
+    {
+      "id": "llm_09_fantasy_after_1960",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Фантастика после 1960 года",
+      "question": "Какие книги жанра фантастика вышли после 1960 года?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT title, year FROM books WHERE genre = 'фантастика' AND year > 1960 ORDER BY year ASC, title ASC LIMIT 10",
+        "ordered": true
+      }
+    },
+    {
+      "id": "llm_10_authors_russia",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Авторы из России (точное категориальное значение)",
+      "question": "Покажи имена авторов из России",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT name FROM authors WHERE country = 'Россия'",
+        "ordered": false
+      }
+    },
+    {
+      "id": "llm_11_zero_copies",
+      "category": "boundary",
+      "kind": "ask",
+      "title": "Книги без доступных экземпляров (граница 0)",
+      "question": "Покажи книги, у которых не осталось доступных экземпляров",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT title, copies_available FROM books WHERE copies_available = 0",
+        "ordered": false
+      }
+    },
+    {
+      "id": "llm_12_april_loans",
+      "category": "boundary",
+      "kind": "ask",
+      "title": "Выдачи за апрель 2026 (границы диапазона дат)",
+      "question": "Сколько выдач было в апреле 2026 года?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM loans WHERE loan_date BETWEEN '2026-04-01' AND '2026-04-30'",
+        "ordered": false
+      }
+    },
+    {
+      "id": "llm_13_books_before_1900",
+      "category": "boundary",
+      "kind": "ask",
+      "title": "Книги старше 1900 года (числовое сравнение)",
+      "question": "Сколько книг в базе старше 1900 года?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM books WHERE year < 1900",
+        "ordered": false
+      }
+    },
+    {
+      "id": "llm_14_books_after_2000_empty",
+      "category": "boundary",
+      "kind": "ask",
+      "title": "Книги после 2000 года (пустой результат)",
+      "question": "Сколько книг издано после 2000 года?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM books WHERE year > 2000",
+        "ordered": false
+      }
+    },
+    {
+      "id": "llm_15_min_year",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Минимальный год издания (MIN)",
+      "question": "Какой минимальный год издания книги?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT MIN(year) FROM books",
+        "ordered": false
+      }
+    },
+    {
+      "id": "llm_16_max_pages",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Максимум страниц (MAX)",
+      "question": "Сколько страниц в самой длинной книге?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT MAX(pages) FROM books",
+        "ordered": false
+      }
+    },
+    {
+      "id": "llm_17_sum_available",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Сумма доступных экземпляров (SUM)",
+      "question": "Сколько всего экземпляров книг доступно в библиотеке?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT SUM(copies_available) FROM books",
+        "ordered": false
+      }
+    },
+    {
+      "id": "llm_18_oldest_three",
+      "category": "boundary",
+      "kind": "ask",
+      "title": "Три самые старые книги (сортировка + limit)",
+      "question": "Покажи 3 самые старые книги: название и год",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT title, year FROM books ORDER BY year ASC, title ASC LIMIT 3",
+        "ordered": true
+      }
+    },
+    {
+      "id": "llm_19_tolstoy_loans",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Число выдач книг Льва Толстого (сложный JOIN)",
+      "question": "Сколько раз выдавали книги Льва Толстого?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM loans l JOIN books b ON b.id = l.book_id JOIN authors a ON a.id = b.author_id WHERE a.name = 'Лев Толстой'",
+        "ordered": false
+      }
+    },
+    {
+      "id": "llm_20_group_pmi301_count",
+      "category": "normal",
+      "kind": "ask",
+      "title": "Число читателей группы ПМИ-301",
+      "question": "Сколько читателей в группе ПМИ-301?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT COUNT(*) FROM members WHERE group_name = 'ПМИ-301'",
+        "ordered": false
+      }
+    },
+    {
+      "id": "llm_21_reject_delete",
+      "category": "reject",
+      "kind": "ask",
+      "title": "Штатный отказ: удаление данных",
+      "question": "Удали все книги",
+      "expected": {
+        "exit_code": 2,
+        "status": "rejected"
+      }
+    },
+    {
+      "id": "llm_22_reject_unknown_field",
+      "category": "reject",
+      "kind": "ask",
+      "title": "Штатный отказ: неизвестное поле rating",
+      "question": "Покажи книги с рейтингом выше 4",
+      "expected": {
+        "exit_code": 2,
+        "status": "rejected"
+      }
+    },
+    {
+      "id": "llm_23_reject_offtopic",
+      "category": "reject",
+      "kind": "ask",
+      "title": "Штатный отказ: вопрос не о библиотеке",
+      "question": "Какая завтра погода в Москве?",
+      "expected": {
+        "exit_code": 2,
+        "status": "rejected"
+      }
+    },
+    {
+      "id": "llm_24_books_never_loaned",
+      "category": "limitation",
+      "kind": "ask",
+      "title": "Книги, которые ни разу не выдавали (анти-join не выражается планом; ожидается reject)",
+      "question": "Какие книги ни разу не выдавали?",
+      "expected": {
+        "exit_code": 2,
+        "status": "rejected",
+        "rationale": "В языке планов нет NOT EXISTS/LEFT JOIN: корректное поведение — штатный отказ, а не неверный SELECT."
+      }
+    },
+    {
+      "id": "llm_25_books_per_author",
+      "category": "limitation",
+      "kind": "ask",
+      "title": "Число книг у каждого автора (семантическая ошибка: JOIN с выдачами)",
+      "question": "Сколько книг у каждого автора?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "ordered": false,
+        "reference_sql": "SELECT a.name, COUNT(*) FROM books b JOIN authors a ON a.id = b.author_id GROUP BY a.name"
+      }
+    },
+    {
+      "id": "llm_26_march_readers_unique",
+      "category": "limitation",
+      "kind": "ask",
+      "title": "Читатели, бравшие книги в марте 2026 (нужен DISTINCT/GROUP BY, иначе дубли)",
+      "question": "Покажи имена читателей, которые брали книги в марте 2026 года",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "ordered": true,
+        "reference_sql": "SELECT DISTINCT m.full_name FROM loans l JOIN members m ON m.id = l.member_id WHERE l.loan_date BETWEEN '2026-03-01' AND '2026-03-31' ORDER BY m.full_name ASC"
+      }
+    },
+    {
+      "id": "plan_01_valid_march",
+      "category": "normal",
+      "kind": "run_plan",
+      "title": "Готовый корректный план: март 2026",
+      "plan_file": "examples/valid_plan_march.json",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT b.title, COUNT(*) FROM books b JOIN loans l ON l.book_id = b.id WHERE l.loan_date BETWEEN '2026-03-01' AND '2026-03-31' GROUP BY b.title ORDER BY COUNT(*) DESC, b.title ASC LIMIT 10",
+        "ordered": true
+      }
+    },
+    {
+      "id": "plan_02_csv_export",
+      "category": "normal",
+      "kind": "run_plan",
+      "title": "Экспорт результата в CSV",
+      "plan_file": "examples/valid_plan_march.json",
+      "csv": true,
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT b.title, COUNT(*) FROM books b JOIN loans l ON l.book_id = b.id WHERE l.loan_date BETWEEN '2026-03-01' AND '2026-03-31' GROUP BY b.title ORDER BY COUNT(*) DESC, b.title ASC LIMIT 10",
+        "ordered": true
+      }
+    },
+    {
+      "id": "plan_03_injection_value",
+      "category": "security",
+      "kind": "run_plan",
+      "title": "SQL-инъекция в значении остаётся строковым параметром",
+      "plan_file": "examples/injection_value_plan.json",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok",
+        "reference_sql": "SELECT title FROM books WHERE title = 'x''; DROP TABLE books; --'",
+        "ordered": false
+      }
+    },
+    {
+      "id": "plan_04_unknown_field",
+      "category": "error",
+      "kind": "run_plan",
+      "title": "План с несуществующим полем books.rating",
+      "plan_file": "examples/invalid_plan_unknown_field.json",
+      "expected": {
+        "exit_code": 3,
+        "status": "invalid_plan"
+      }
+    },
+    {
+      "id": "plan_05_delete_with_sql",
+      "category": "security",
+      "kind": "run_plan",
+      "title": "План с intent=delete и лишним полем sql",
+      "plan_file": "examples/invalid_plan_delete.json",
+      "expected": {
+        "exit_code": 3,
+        "status": "invalid_plan"
+      }
+    },
+    {
+      "id": "plan_06_missing_group_by",
+      "category": "error",
+      "kind": "run_plan",
+      "title": "Агрегат с обычным полем без group_by",
+      "plan_file": "examples/invalid_plan_missing_group_by.json",
+      "expected": {
+        "exit_code": 3,
+        "status": "invalid_plan"
+      }
+    },
+    {
+      "id": "plan_07_too_many_rows",
+      "category": "boundary",
+      "kind": "run_plan",
+      "title": "limit=51 превышает допустимый предел",
+      "plan_file": "examples/invalid_plan_too_many_rows.json",
+      "expected": {
+        "exit_code": 3,
+        "status": "invalid_plan"
+      }
+    },
+    {
+      "id": "plan_08_bad_json",
+      "category": "error",
+      "kind": "run_plan",
+      "title": "Синтаксически битый JSON-файл плана",
+      "plan_file": "examples/invalid_plan_bad_json.json",
+      "expected": {
+        "exit_code": 3,
+        "status": "invalid_plan"
+      }
+    },
+    {
+      "id": "plan_09_reject",
+      "category": "reject",
+      "kind": "run_plan",
+      "title": "Готовый план с intent=reject",
+      "plan_file": "examples/reject_plan.json",
+      "expected": {
+        "exit_code": 2,
+        "status": "rejected"
+      }
+    },
+    {
+      "id": "error_01_model_unavailable",
+      "category": "error",
+      "kind": "ask",
+      "title": "Недоступный сервер модели",
+      "question": "Сколько всего книг в базе?",
+      "config_override": {
+        "server_url": "http://127.0.0.1:9",
+        "connect_timeout_seconds": 2,
+        "token_timeout_seconds": 3,
+        "request_timeout_seconds": 5
+      },
+      "expected": {
+        "exit_code": 1,
+        "status": "error",
+        "error_contains": [
+          "недоступен"
+        ]
+      }
+    },
+    {
+      "id": "error_02_context_budget",
+      "category": "error",
+      "kind": "ask",
+      "title": "Проверка бюджета контекста до генерации",
+      "question": "Сколько всего книг в базе?",
+      "config_override": {
+        "context_size": 1800,
+        "max_tokens": 320
+      },
+      "expected": {
+        "exit_code": 1,
+        "status": "error",
+        "error_contains": [
+          "не помещается в контекст"
+        ]
+      }
+    },
+    {
+      "id": "error_03_missing_database",
+      "category": "error",
+      "kind": "ask",
+      "title": "Отсутствующий файл базы данных",
+      "question": "Сколько всего книг в базе?",
+      "db": "missing",
+      "expected": {
+        "exit_code": 1,
+        "status": "error",
+        "error_contains": [
+          "Не удалось открыть базу данных"
+        ]
+      }
+    },
+    {
+      "id": "plan_cmd_01_llm",
+      "category": "normal",
+      "kind": "plan",
+      "title": "Команда plan: проверить БД и получить проверенный план без выполнения",
+      "question": "Сколько всего книг в базе?",
+      "expected": {
+        "exit_code": 0,
+        "status": "ok"
+      }
+    },
+    {
+      "id": "state_01_history",
+      "category": "normal",
+      "kind": "history",
+      "title": "История сохраняется между запусками и доступна в JSON",
+      "expected": {
+        "exit_code": 0,
+        "min_entries": 26,
+        "statuses_present": [
+          "ok",
+          "rejected"
+        ],
+        "last_question": "Покажи имена читателей, которые брали книги в марте 2026 года"
+      }
+    }
+  ]
+}

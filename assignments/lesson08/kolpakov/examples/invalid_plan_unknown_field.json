@@ -1,0 +1,14 @@
+{
+  "intent": "query",
+  "reason": "",
+  "explanation": "Пытается выбрать несуществующее поле рейтинга.",
+  "tables": ["books"],
+  "select": [
+    {"field": "books.title", "agg": "none", "alias": "title"},
+    {"field": "books.rating", "agg": "none", "alias": "rating"}
+  ],
+  "where": [],
+  "group_by": [],
+  "order_by": [],
+  "limit": 10
+}
